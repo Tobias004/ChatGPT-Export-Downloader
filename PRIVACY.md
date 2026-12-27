@@ -1,6 +1,6 @@
 # Privacy policy / Datenschutzerklärung
 
-ChatGPT Export Downloader 1.3.2 · Windows Native Host 1.2.1
+ChatGPT Export Downloader 1.3.3 · Windows Native Host 1.2.1
 
 [English](#english) · [Deutsch](#deutsch)
 
