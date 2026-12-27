@@ -1,0 +1,11 @@
+# Build output
+/dist/
+**/bin/
+**/obj/
+
+# IDE and local cache files
+.vs/
+*.user
+*.suo
+__pycache__/
+*.py[cod]
