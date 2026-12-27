@@ -6,6 +6,8 @@ Large ChatGPT data exports can fail when internet providers or unstable connecti
 - Verify ZIP integrity before completing the download.
 - Use your existing Firefox session. No telemetry.
 
+[Privacy policy / Datenschutzerklärung](PRIVACY.md) · [Mozilla reviewer guide](REVIEW.md)
+
 ## Installation
 
 Requires Windows 11 and Firefox 140 or later.
