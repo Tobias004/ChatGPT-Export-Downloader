@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,44 +9,44 @@
 </head>
 <body>
   <main>
-    <h1>ChatGPT-Datenexport</h1>
+    <h1 data-i18n="heading">ChatGPT Data Export</h1>
     <details id="host-details" open>
-      <summary>Windows-Komponente</summary>
-      <p id="host-status" role="status">Installation wird geprüft.</p>
+      <summary data-i18n="host_heading">Windows component</summary>
+      <p id="host-status" role="status" data-i18n="host_checking">Checking installation.</p>
       <p id="host-notice" role="status" hidden></p>
       <div class="buttons">
-        <button id="host-install" type="button" hidden>Windows-Komponente herunterladen</button>
-        <button id="host-check" type="button">Installation erneut prüfen</button>
-        <button id="host-uninstall" type="button" hidden>Windows-Komponente deinstallieren</button>
+        <button id="host-install" type="button" hidden data-i18n="host_install">Download Windows component</button>
+        <button id="host-check" type="button" data-i18n="host_check">Recheck installation</button>
+        <button id="host-uninstall" type="button" hidden data-i18n="host_uninstall">Uninstall Windows component</button>
       </div>
     </details>
-    <p id="status" role="status">Bereit</p>
+    <p id="status" role="status" data-i18n="status_ready">Ready</p>
 
     <form id="target">
-      <label for="export-link">Export-Link</label>
+      <label for="export-link" data-i18n="label_export_link">Export link</label>
       <input id="export-link" type="text" inputmode="url" autocomplete="off" spellcheck="false"
-        placeholder="Link aus der Exportmail einfügen">
-      <label for="directory">Zielverzeichnis</label>
+        placeholder="Paste the link from the export email" data-i18n-placeholder="export_placeholder">
+      <label for="directory" data-i18n="label_directory">Destination folder</label>
       <input id="directory" name="directory" type="text" placeholder="C:\Users\Name\Downloads" required>
-      <label for="filename">Dateiname</label>
-      <input id="filename" name="filename" type="text" value="ChatGPT-Datenexport.zip" required>
+      <label for="filename" data-i18n="label_filename">Filename</label>
+      <input id="filename" name="filename" type="text" value="ChatGPT-Data-Export.zip" required>
 
-      <section aria-label="Downloadfortschritt" class="progress">
-        <div class="numbers"><strong id="percent">0 %</strong><span id="bytes">0 Bytes</span></div>
-        <progress id="progress" aria-label="Downloadfortschritt" max="100" value="0"></progress>
+      <section aria-label="Download progress" data-i18n-label="progress_label" class="progress">
+        <div class="numbers"><strong id="percent">0 %</strong><span id="bytes" data-i18n="zero_bytes">0 bytes</span></div>
+        <progress id="progress" aria-label="Download progress" data-i18n-label="progress_label" max="100" value="0"></progress>
         <dl>
-          <div><dt>Geschwindigkeit</dt><dd id="speed">—</dd></div>
-          <div><dt>Verbleibend</dt><dd id="eta">—</dd></div>
+          <div><dt data-i18n="label_speed">Speed</dt><dd id="speed">—</dd></div>
+          <div><dt data-i18n="label_eta">Time remaining</dt><dd id="eta">—</dd></div>
         </dl>
       </section>
 
       <div class="buttons">
-        <button id="start" type="submit" disabled>Starten</button>
-        <button id="pause" type="button" disabled>Pause</button>
-        <button id="cancel" type="button" disabled>Abbrechen</button>
+        <button id="start" type="submit" disabled data-i18n="button_start">Start</button>
+        <button id="pause" type="button" disabled data-i18n="button_pause">Pause</button>
+        <button id="cancel" type="button" disabled data-i18n="button_cancel">Cancel</button>
       </div>
     </form>
-    <button id="log" class="text-button" type="button" disabled>Diagnose speichern</button>
+    <button id="log" class="text-button" type="button" disabled data-i18n="button_diagnostic">Save diagnostics</button>
   </main>
 </body>
 </html>

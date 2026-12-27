@@ -34,7 +34,10 @@ function simpleCookie(name, value, options = {}) {
   return { name, value, domain: "chatgpt.com", hostOnly: true, path: "/", secure: true, ...options };
 }
 
-async function test() {
+async function test(locale) {
+  const language = locale.startsWith("de") ? "de" : "en";
+  const translations = require(`../extension/_locales/${language}/messages.json`);
+  let menuTitle;
   const cookieQueries = [];
   const storageWrites = [];
   const tabs = [];
@@ -48,6 +51,12 @@ async function test() {
   const navigations = [];
   const closedTabs = [];
   const browser = {
+    i18n: {
+      getMessage(key) {
+        assert(translations[key], `Missing ${language} message: ${key}`);
+        return translations[key].message;
+      }
+    },
     runtime: {
       id: extensionId,
       getURL: () => pageUrl,
@@ -115,7 +124,7 @@ async function test() {
       onRemoved: event()
     },
     webRequest: { onBeforeRequest: event() },
-    menus: { create() {}, onClicked: event() },
+    menus: { create(options) { menuTitle = options.title; }, onClicked: event() },
     browserAction: { setBadgeText: async () => {} }
   };
   const sandbox = vm.createContext({ browser, URL, URLSearchParams, AbortController,
@@ -148,6 +157,9 @@ async function test() {
   await send({ type: "view" });
   await settle();
   assert.equal((await send({ type: "view" })).directory, "C:\\Downloads");
+  assert.equal((await send({ type: "view" })).filename,
+    language === "de" ? "ChatGPT-Datenexport.zip" : "ChatGPT-Data-Export.zip");
+  assert.equal(menuTitle, language === "de" ? "ChatGPT-Datenexport herunterladen" : "Download ChatGPT data export");
   await Promise.all(browser.menus.onClicked.emit(
     { menuItemId: "download-chatgpt-export", linkUrl: sourceUrl },
     { windowId: 7, cookieStoreId: "firefox-container-4" }
@@ -278,10 +290,10 @@ async function test() {
     "mail-token", pathCookie, sessionCookie, fileCookie]) {
     assert(!exposed.includes(secret));
   }
-  console.log("Firefox API fixtures passed: pasted links, context menu, cookie scoping, progress, pause/resume/cancel, redaction.");
+  console.log(locale + ": Firefox API fixtures passed: pasted links, context menu, cookie scoping, progress, pause/resume/cancel, redaction.");
 }
 
-test().catch(error => {
+Promise.resolve().then(() => test("de")).then(() => test("en")).then(() => test("fr")).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

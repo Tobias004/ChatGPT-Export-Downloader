@@ -1,0 +1,270 @@
+{
+  "error_unsupported_link": {
+    "message": "Dieser Link entspricht keinem unterstützten ChatGPT-Exportlink."
+  },
+  "error_resolve_failed": {
+    "message": "Die ChatGPT-Seite hat keinen gültigen Download gestartet. Prüfe, ob du im aktiven Firefox-Container mit dem richtigen Konto angemeldet bist und der Exportlink noch gültig ist."
+  },
+  "error_redirect_target": {
+    "message": "Die Weiterleitung ist ungültig oder führt zu einem nicht freigegebenen Ziel."
+  },
+  "error_link_expired": {
+    "message": "Der Exportlink ist abgelaufen, ungültig oder nicht für diese Sitzung freigegeben. Füge einen neuen Link ein oder wähle ihn im Kontextmenü."
+  },
+  "error_range_ignored": {
+    "message": "Der Server hat HTTP 200 statt 206 gesendet. Der Download wurde an dieser Stelle gestoppt."
+  },
+  "error_content_range": {
+    "message": "Der Server hat einen fehlenden oder ungültigen Byte-Bereich geliefert."
+  },
+  "error_identity": {
+    "message": "Die Identität des Exports hat sich geändert oder lässt sich für diesen Link nicht bestätigen."
+  },
+  "error_no_validator": {
+    "message": "Der Server liefert keine verlässliche Kennung für die weiteren Blöcke."
+  },
+  "error_resume_no_validator": {
+    "message": "Der bisherige Export hat kein starkes ETag. Wähle für einen neuen Download einen anderen Dateinamen."
+  },
+  "error_response_format": {
+    "message": "Der Server hat für den angeforderten ZIP-Block ein unerwartetes Format geliefert."
+  },
+  "error_block_length": {
+    "message": "Die empfangene Blockgröße passt nicht zum angeforderten Byte-Bereich."
+  },
+  "error_response_headers": {
+    "message": "Die Antwort enthält ungültige oder mehrdeutige HTTP-Header."
+  },
+  "error_retry_http": {
+    "message": "Der Server hat auch nach mehreren Versuchen vorübergehende HTTP-Fehler gemeldet."
+  },
+  "error_retry_network": {
+    "message": "Die Netzwerkverbindung blieb nach mehreren Versuchen unterbrochen."
+  },
+  "error_retry_short_block": {
+    "message": "Der Block blieb auch nach mehreren Versuchen unvollständig."
+  },
+  "error_network": {
+    "message": "curl konnte keine vollständige Verbindung zum Downloadserver herstellen."
+  },
+  "error_tls": {
+    "message": "Die TLS-Zertifikatsprüfung ist fehlgeschlagen."
+  },
+  "error_http_error": {
+    "message": "Der Server hat den Download mit einem unerwarteten HTTP-Status abgelehnt."
+  },
+  "error_invalid_zip": {
+    "message": "Die ZIP-Integritätsprüfung ist fehlgeschlagen. Die Teildatei bleibt erhalten."
+  },
+  "error_target_name": {
+    "message": "Gib einen gültigen Windows-Dateinamen mit der Endung .zip ein."
+  },
+  "error_target_directory": {
+    "message": "Gib den vollständigen Pfad zu einem vorhandenen Verzeichnis auf einem lokalen Laufwerk ein."
+  },
+  "error_target_exists": {
+    "message": "Unter diesem Namen gibt es bereits eine fertige ZIP-Datei."
+  },
+  "error_target_lock": {
+    "message": "Das Ziel ist belegt oder die Sperrdatei konnte nicht geöffnet werden."
+  },
+  "error_checkpoint": {
+    "message": "Teildatei und gespeicherter Fortschritt passen nicht zusammen."
+  },
+  "error_rename": {
+    "message": "Die geprüfte Teildatei konnte nicht in .zip umbenannt werden."
+  },
+  "error_cookies": {
+    "message": "Firefox konnte die Cookies für diesen Link und diesen Tab nicht bereitstellen."
+  },
+  "error_native_missing": {
+    "message": "Firefox konnte den Native Host nicht starten. Prüfe die Installation unter Windows."
+  },
+  "error_native_disconnected": {
+    "message": "Die Verbindung zum Native Host wurde unterbrochen."
+  },
+  "error_native_host": {
+    "message": "Der Native Host konnte den Download nicht ausführen."
+  },
+  "error_prerequisites": {
+    "message": "Die Windows-Komponenten für den Download konnten nicht geladen werden."
+  },
+  "error_protocol": {
+    "message": "Die Erweiterung und der Native Host konnten den Auftrag nicht austauschen."
+  },
+  "error_local_error": {
+    "message": "Beim Schreiben oder Lesen der lokalen Dateien ist ein Fehler aufgetreten. Prüfe Speicherplatz und Schreibrechte."
+  },
+  "phase_idle": {
+    "message": "Füge den Link aus der Exportmail ein."
+  },
+  "phase_ready": {
+    "message": "Der Exportlink ist ausgewählt. Prüfe das Ziel und starte den Download."
+  },
+  "phase_resolving": {
+    "message": "Die ChatGPT-Seite ermittelt die Download-Adresse."
+  },
+  "phase_starting": {
+    "message": "Der Native Host wird gestartet."
+  },
+  "phase_running": {
+    "message": "Download läuft."
+  },
+  "phase_verifying": {
+    "message": "Das ZIP-Archiv wird geprüft."
+  },
+  "phase_pausing": {
+    "message": "Download wird pausiert."
+  },
+  "phase_cancelling": {
+    "message": "Download wird abgebrochen."
+  },
+  "phase_paused": {
+    "message": "Pausiert. Bestätigte Blöcke bleiben gespeichert."
+  },
+  "phase_cancelled": {
+    "message": "Abgebrochen. Bestätigte Blöcke bleiben gespeichert."
+  },
+  "phase_done": {
+    "message": "Download abgeschlossen. Die ZIP-Datei wurde geprüft."
+  },
+  "host_checking": {
+    "message": "Installation wird geprüft."
+  },
+  "host_unavailable": {
+    "message": "Die Windows-Komponente fehlt oder ist für Firefox nicht erreichbar."
+  },
+  "host_incompatible": {
+    "message": "Die installierte Windows-Komponente ist mit dieser Erweiterung nicht kompatibel."
+  },
+  "host_maintenance": {
+    "message": "Windows installiert oder deinstalliert die Komponente."
+  },
+  "notice_downloading": {
+    "message": "Firefox lädt den Installer herunter."
+  },
+  "notice_failed": {
+    "message": "Der Installer ist noch nicht veröffentlicht oder konnte nicht heruntergeladen werden."
+  },
+  "notice_saved": {
+    "message": "Öffne den heruntergeladenen Installer in Firefox einmal selbst. Windows kann eine SmartScreen-Warnung anzeigen, da der Installer unsigniert ist. Prüfe danach die Installation erneut."
+  },
+  "notice_launched": {
+    "message": "Das Windows-Deinstallationsprogramm ist geöffnet."
+  },
+  "notice_busy": {
+    "message": "Beende zuerst alle laufenden Downloads."
+  },
+  "notice_legacy": {
+    "message": "Verwende das bisherige Deinstallationsskript aus dem Projekt."
+  },
+  "notice_uninstall_failed": {
+    "message": "Die Deinstallation konnte nicht gestartet werden. Verwende unter Windows „Installierte Apps“ oder bei einer Skript-Installation das bisherige Deinstallationsskript."
+  },
+  "notice_previous_install": {
+    "message": "Für die Deinstallation einer früheren Installation verwende „Installierte Apps“ in Windows oder bei einer Skript-Installation die Datei Uninstall.ps1."
+  },
+  "host_update": {
+    "message": "Windows-Komponente aktualisieren"
+  },
+  "host_install": {
+    "message": "Windows-Komponente herunterladen"
+  },
+  "error_generic": {
+    "message": "Der Download ist fehlgeschlagen."
+  },
+  "button_resume": {
+    "message": "Fortsetzen"
+  },
+  "button_start": {
+    "message": "Starten"
+  },
+  "error_request": {
+    "message": "Die Erweiterung konnte den Auftrag nicht verarbeiten."
+  },
+  "confirm_uninstall": {
+    "message": "Windows-Komponente deinstallieren? Das Firefox-Add-on und deine Exportdateien bleiben erhalten."
+  },
+  "diagnostic_filename": {
+    "message": "ChatGPT-Export-Diagnose.json"
+  },
+  "host_ready": {
+    "message": "Installiert und kompatibel."
+  },
+  "host_ready_version": {
+    "message": "Installiert und kompatibel · Version $VERSION$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "byte_count": {
+    "message": "$COUNT$ Bytes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ui_language": {
+    "message": "de"
+  },
+  "heading": {
+    "message": "ChatGPT-Datenexport"
+  },
+  "host_heading": {
+    "message": "Windows-Komponente"
+  },
+  "host_check": {
+    "message": "Installation erneut prüfen"
+  },
+  "host_uninstall": {
+    "message": "Windows-Komponente deinstallieren"
+  },
+  "status_ready": {
+    "message": "Bereit"
+  },
+  "label_export_link": {
+    "message": "Export-Link"
+  },
+  "label_directory": {
+    "message": "Zielverzeichnis"
+  },
+  "label_filename": {
+    "message": "Dateiname"
+  },
+  "label_speed": {
+    "message": "Geschwindigkeit"
+  },
+  "label_eta": {
+    "message": "Verbleibend"
+  },
+  "button_pause": {
+    "message": "Pause"
+  },
+  "button_cancel": {
+    "message": "Abbrechen"
+  },
+  "button_diagnostic": {
+    "message": "Diagnose speichern"
+  },
+  "zero_bytes": {
+    "message": "0 Bytes"
+  },
+  "export_placeholder": {
+    "message": "Link aus der Exportmail einfügen"
+  },
+  "progress_label": {
+    "message": "Downloadfortschritt"
+  },
+  "default_filename": {
+    "message": "ChatGPT-Datenexport.zip"
+  },
+  "menu_download": {
+    "message": "ChatGPT-Datenexport herunterladen"
+  },
+  "extension_description": {
+    "message": "Lädt offizielle ChatGPT-Datenexporte in überprüften Blöcken unter Windows herunter."
+  }
+}

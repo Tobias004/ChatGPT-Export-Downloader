@@ -4,7 +4,7 @@ const hostName = "local.chatgpt_export_downloader";
 const pageUrl = browser.runtime.getURL("download.html");
 const menuId = "download-chatgpt-export";
 const active = new Set(["resolving", "starting", "running", "verifying", "pausing", "cancelling"]);
-const initialTarget = { directory: "", filename: "ChatGPT-Datenexport.zip" };
+const initialTarget = { directory: "", filename: browser.i18n.getMessage("default_filename") };
 let target = initialTarget;
 let selected = null;
 let port = null;
@@ -19,7 +19,7 @@ const preferencesReady = browser.storage.local.get("target").then(saved => {
 
 browser.menus.create({
   id: menuId,
-  title: "ChatGPT-Datenexport herunterladen",
+  title: browser.i18n.getMessage("menu_download"),
   contexts: ["link"],
   targetUrlPatterns: ExportPolicy.menuPatterns
 }, () => { void browser.runtime.lastError; });

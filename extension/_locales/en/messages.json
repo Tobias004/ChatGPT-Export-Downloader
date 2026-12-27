@@ -1,0 +1,270 @@
+{
+  "error_unsupported_link": {
+    "message": "This link is not a supported ChatGPT export link."
+  },
+  "error_resolve_failed": {
+    "message": "The ChatGPT page did not start a valid download. Make sure you are signed in to the correct account in the active Firefox container and the export link is still valid."
+  },
+  "error_redirect_target": {
+    "message": "The redirect is invalid or points to a destination that is not allowed."
+  },
+  "error_link_expired": {
+    "message": "The export link has expired, is invalid, or is not available to this session. Paste a new link or select it from the context menu."
+  },
+  "error_range_ignored": {
+    "message": "The server returned HTTP 200 instead of 206. The download was stopped at this point."
+  },
+  "error_content_range": {
+    "message": "The server returned a missing or invalid byte range."
+  },
+  "error_identity": {
+    "message": "The export identity has changed or cannot be verified for this link."
+  },
+  "error_no_validator": {
+    "message": "The server does not provide a reliable validator for subsequent blocks."
+  },
+  "error_resume_no_validator": {
+    "message": "The previous export has no strong ETag. Choose a different filename for a new download."
+  },
+  "error_response_format": {
+    "message": "The server returned an unexpected format for the requested ZIP block."
+  },
+  "error_block_length": {
+    "message": "The received block size does not match the requested byte range."
+  },
+  "error_response_headers": {
+    "message": "The response contains invalid or ambiguous HTTP headers."
+  },
+  "error_retry_http": {
+    "message": "The server reported temporary HTTP errors after several retries."
+  },
+  "error_retry_network": {
+    "message": "The network connection remained interrupted after several retries."
+  },
+  "error_retry_short_block": {
+    "message": "The block remained incomplete after several retries."
+  },
+  "error_network": {
+    "message": "curl could not establish a complete connection to the download server."
+  },
+  "error_tls": {
+    "message": "TLS certificate verification failed."
+  },
+  "error_http_error": {
+    "message": "The server rejected the download with an unexpected HTTP status."
+  },
+  "error_invalid_zip": {
+    "message": "ZIP integrity verification failed. The partial file has been preserved."
+  },
+  "error_target_name": {
+    "message": "Enter a valid Windows filename ending in .zip."
+  },
+  "error_target_directory": {
+    "message": "Enter the full path to an existing directory on a local drive."
+  },
+  "error_target_exists": {
+    "message": "A completed ZIP file with this name already exists."
+  },
+  "error_target_lock": {
+    "message": "The destination is in use or the lock file could not be opened."
+  },
+  "error_checkpoint": {
+    "message": "The partial file and saved download progress do not match."
+  },
+  "error_rename": {
+    "message": "The verified partial file could not be renamed to .zip."
+  },
+  "error_cookies": {
+    "message": "Firefox could not provide cookies for this link and tab."
+  },
+  "error_native_missing": {
+    "message": "Firefox could not start the native host. Check the Windows component installation."
+  },
+  "error_native_disconnected": {
+    "message": "The connection to the native host was interrupted."
+  },
+  "error_native_host": {
+    "message": "The native host could not complete the download."
+  },
+  "error_prerequisites": {
+    "message": "The Windows components required for the download could not be loaded."
+  },
+  "error_protocol": {
+    "message": "The extension and native host could not exchange the download request."
+  },
+  "error_local_error": {
+    "message": "An error occurred while reading or writing local files. Check disk space and write permissions."
+  },
+  "phase_idle": {
+    "message": "Paste the link from the export email."
+  },
+  "phase_ready": {
+    "message": "The export link is selected. Check the destination and start the download."
+  },
+  "phase_resolving": {
+    "message": "The ChatGPT page is resolving the download URL."
+  },
+  "phase_starting": {
+    "message": "Starting the native host."
+  },
+  "phase_running": {
+    "message": "Downloading."
+  },
+  "phase_verifying": {
+    "message": "Verifying the ZIP archive."
+  },
+  "phase_pausing": {
+    "message": "Pausing the download."
+  },
+  "phase_cancelling": {
+    "message": "Cancelling the download."
+  },
+  "phase_paused": {
+    "message": "Paused. Verified blocks have been saved."
+  },
+  "phase_cancelled": {
+    "message": "Cancelled. Verified blocks have been saved."
+  },
+  "phase_done": {
+    "message": "Download complete. The ZIP file has been verified."
+  },
+  "host_checking": {
+    "message": "Checking installation."
+  },
+  "host_unavailable": {
+    "message": "The Windows component is missing or Firefox cannot reach it."
+  },
+  "host_incompatible": {
+    "message": "The installed Windows component is incompatible with this extension."
+  },
+  "host_maintenance": {
+    "message": "Windows is installing or uninstalling the component."
+  },
+  "notice_downloading": {
+    "message": "Firefox is downloading the installer."
+  },
+  "notice_failed": {
+    "message": "The installer has not been published yet or could not be downloaded."
+  },
+  "notice_saved": {
+    "message": "Open the downloaded installer from Firefox. Windows may show a SmartScreen warning because the installer is unsigned. Then recheck the installation."
+  },
+  "notice_launched": {
+    "message": "The Windows uninstaller is open."
+  },
+  "notice_busy": {
+    "message": "Stop all running downloads first."
+  },
+  "notice_legacy": {
+    "message": "Use the original uninstall script from the project."
+  },
+  "notice_uninstall_failed": {
+    "message": "Could not start the uninstaller. Use Installed apps in Windows or the original uninstall script if installed through PowerShell."
+  },
+  "notice_previous_install": {
+    "message": "To remove a previous installation, use Installed apps in Windows, or Uninstall.ps1 for a PowerShell installation."
+  },
+  "host_update": {
+    "message": "Update Windows component"
+  },
+  "host_install": {
+    "message": "Download Windows component"
+  },
+  "error_generic": {
+    "message": "The download failed."
+  },
+  "button_resume": {
+    "message": "Resume"
+  },
+  "button_start": {
+    "message": "Start"
+  },
+  "error_request": {
+    "message": "The extension could not process the request."
+  },
+  "confirm_uninstall": {
+    "message": "Uninstall the Windows component? The Firefox add-on and your export files will be kept."
+  },
+  "diagnostic_filename": {
+    "message": "ChatGPT-Export-Diagnostics.json"
+  },
+  "host_ready": {
+    "message": "Installed and compatible."
+  },
+  "host_ready_version": {
+    "message": "Installed and compatible · Version $VERSION$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "byte_count": {
+    "message": "$COUNT$ bytes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ui_language": {
+    "message": "en"
+  },
+  "heading": {
+    "message": "ChatGPT Data Export"
+  },
+  "host_heading": {
+    "message": "Windows component"
+  },
+  "host_check": {
+    "message": "Recheck installation"
+  },
+  "host_uninstall": {
+    "message": "Uninstall Windows component"
+  },
+  "status_ready": {
+    "message": "Ready"
+  },
+  "label_export_link": {
+    "message": "Export link"
+  },
+  "label_directory": {
+    "message": "Destination folder"
+  },
+  "label_filename": {
+    "message": "Filename"
+  },
+  "label_speed": {
+    "message": "Speed"
+  },
+  "label_eta": {
+    "message": "Time remaining"
+  },
+  "button_pause": {
+    "message": "Pause"
+  },
+  "button_cancel": {
+    "message": "Cancel"
+  },
+  "button_diagnostic": {
+    "message": "Save diagnostics"
+  },
+  "zero_bytes": {
+    "message": "0 bytes"
+  },
+  "export_placeholder": {
+    "message": "Paste the link from the export email"
+  },
+  "progress_label": {
+    "message": "Download progress"
+  },
+  "default_filename": {
+    "message": "ChatGPT-Data-Export.zip"
+  },
+  "menu_download": {
+    "message": "Download ChatGPT data export"
+  },
+  "extension_description": {
+    "message": "Downloads official ChatGPT data exports in verified blocks on Windows."
+  }
+}
