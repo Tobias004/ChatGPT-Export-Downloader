@@ -41,6 +41,7 @@ german.ManifestWriteFailed=Das Firefox-Manifest konnte nicht geschrieben werden.
 
 [Files]
 Source: "..\dist\ChatGPTExportHost.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 Root: HKCU; Subkey: "Software\Mozilla\NativeMessagingHosts\{#HostName}"; ValueType: string; ValueData: "{app}\{#HostName}.json"; Flags: uninsdeletevalue uninsdeletekeyifempty

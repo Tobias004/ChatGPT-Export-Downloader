@@ -33,6 +33,12 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $xpi = Join-Path $dist 'ChatGPT-Export-Downloader.xpi'
 if ([IO.File]::Exists($xpi)) { [IO.File]::Delete($xpi) }
 [IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $root 'extension'), $xpi)
+$archive = [IO.Compression.ZipFile]::Open($xpi, [IO.Compression.ZipArchiveMode]::Update)
+try {
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, (Join-Path $root 'LICENSE'), 'LICENSE') | Out-Null
+} finally {
+    $archive.Dispose()
+}
 if (-not $SkipInstaller) {
     if (-not $InnoCompiler) {
         $command = Get-Command ISCC.exe -ErrorAction SilentlyContinue
