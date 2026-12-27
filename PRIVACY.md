@@ -1,6 +1,6 @@
 # Privacy policy / Datenschutzerklärung
 
-ChatGPT Export Downloader 1.3.1 · Windows Native Host 1.2.0
+ChatGPT Export Downloader 1.3.2 · Windows Native Host 1.2.1
 
 [English](#english) · [Deutsch](#deutsch)
 
@@ -12,7 +12,7 @@ The extension handles official ChatGPT export links that you paste or select fro
 
 ### What is sent and where
 
-- **On your computer.** Firefox Native Messaging passes the download URL, destination folder, filename, and Firefox user-agent string to the Windows component. For each request, the component asks Firefox for the applicable cookies by URL and request ID. The extension returns a cookie header and success status. The component returns progress, error and diagnostic information, and replies to checks such as the host version and default Downloads folder. Pause, cancel and confirmed uninstall use fixed commands.
+- **On your computer.** Firefox Native Messaging passes the download URL, destination folder, filename, and Firefox user-agent string to the Windows component. For each request, the component asks Firefox for the applicable cookies by URL and request ID. The extension returns a cookie header and success status. The component returns progress, error and diagnostic information, and replies to checks such as the host version and default Downloads folder. Pause and cancel use fixed commands.
 - **Export traffic.** The Windows component uses Windows' `curl.exe` to send HTTPS requests to the allowed export hosts `chatgpt.com`, `chat.openai.com`, `files.oaiusercontent.com`, and `persistent.oaistatic.com`. It sends the requested URL, applicable cookies, the user agent and download headers such as the byte range and, when applicable, a resume validator. It checks each redirect and obtains cookies for that destination. Your chosen local path stays on your computer. The archive is received from the export server and checked locally. When the ChatGPT landing page is opened in Firefox, that page also uses the browser's normal network and session behavior.
 - **Installer traffic.** If you choose to download the Windows installer, Firefox requests the project's fixed GitHub Releases URL and follows GitHub's download redirects. The extension does not attach ChatGPT cookies, export links or archive data to the installer request. Firefox may use its normal GitHub session and download settings. [GitHub release installer](https://github.com/Tobias004/ChatGPT-Export-Downloader/releases/latest/download/ChatGPT-Export-Host-Setup.exe)
 
@@ -27,7 +27,7 @@ The extension and Windows component contain no advertising, analytics or user-tr
 
 ### Removal
 
-Remove the extension in Firefox at `about:addons`. Remove the Windows component separately through **Windows component → Uninstall Windows component** in the extension or **Windows Settings → Apps → Installed apps**. For a legacy installation made with the PowerShell script, use the matching `scripts/Uninstall.ps1`. Removing either component does not delete your exported archives, partial files, saved diagnostics or the installer file. Delete those files and any applicable browser records separately if desired.
+Remove the extension in Firefox at `about:addons`. Remove the Windows component separately through **Windows Settings → Apps → Installed apps**. For a legacy installation made with the PowerShell script, use the matching `scripts/Uninstall.ps1`. Removing either component does not delete your exported archives, partial files, saved diagnostics or the installer file. Delete those files and any applicable browser records separately if desired.
 
 For privacy questions, use the project's issue tracker. Keep cookies, signed links, archives and any private paths out of public issues. [Project issue tracker](https://github.com/Tobias004/ChatGPT-Export-Downloader/issues)
 
@@ -39,7 +39,7 @@ Die Erweiterung verarbeitet offizielle ChatGPT-Exportlinks, die du einfügst ode
 
 ### Welche Daten wohin gelangen
 
-- **Auf deinem Rechner.** Firefox übergibt über Native Messaging die Download-URL, den Zielordner, den Dateinamen und den Firefox-User-Agent an die Windows-Komponente. Für jede Anfrage fordert die Komponente über die URL und eine Anfrage-ID die passenden Cookies an. Die Erweiterung antwortet mit einem Cookie-Header und dem Erfolgsstatus. Die Komponente meldet Fortschritt, Fehler und Diagnosedaten sowie bei Prüfung unter anderem die Host-Version und den Standard-Downloadordner. Pause, Abbruch und die bestätigte Deinstallation verwenden fest definierte Befehle.
+- **Auf deinem Rechner.** Firefox übergibt über Native Messaging die Download-URL, den Zielordner, den Dateinamen und den Firefox-User-Agent an die Windows-Komponente. Für jede Anfrage fordert die Komponente über die URL und eine Anfrage-ID die passenden Cookies an. Die Erweiterung antwortet mit einem Cookie-Header und dem Erfolgsstatus. Die Komponente meldet Fortschritt, Fehler und Diagnosedaten sowie bei Prüfung unter anderem die Host-Version und den Standard-Downloadordner. Pause und Abbruch verwenden fest definierte Befehle.
 - **Exportverkehr.** Die Windows-Komponente sendet mit dem in Windows enthaltenen `curl.exe` HTTPS-Anfragen an die erlaubten Exportserver `chatgpt.com`, `chat.openai.com`, `files.oaiusercontent.com` und `persistent.oaistatic.com`. Sie übermittelt die angeforderte URL, passende Cookies, den User-Agent sowie Download-Header wie den Byte-Bereich und gegebenenfalls eine Kennung zur Wiederaufnahme. Sie prüft Weiterleitungen einzeln und fragt die Cookies für das jeweilige Ziel ab. Der gewählte lokale Dateipfad bleibt auf deinem Rechner. Das Archiv wird vom Exportserver empfangen und lokal geprüft. Öffnet Firefox die ChatGPT-Seite zum Exportlink, gelten für diese Seite auch die üblichen Netzwerk- und Sitzungsfunktionen des Browsers.
 - **Installer-Verkehr.** Wenn du den Windows-Installer anforderst, ruft Firefox die festgelegte GitHub-Release-Adresse des Projekts auf und folgt den GitHub-Downloadweiterleitungen. Die Erweiterung hängt an diese Anfrage keine ChatGPT-Cookies, Exportlinks oder Archivdaten an. Firefox kann dabei seine normale GitHub-Sitzung und seine Download-Einstellungen verwenden. [GitHub-Installer](https://github.com/Tobias004/ChatGPT-Export-Downloader/releases/latest/download/ChatGPT-Export-Host-Setup.exe)
 
@@ -54,6 +54,6 @@ Die Erweiterung und Windows-Komponente enthalten keine Werbung, Telemetrie oder 
 
 ### Entfernen
 
-Entferne die Erweiterung in Firefox unter `about:addons`. Deinstalliere die Windows-Komponente separat über **Windows-Komponente → Windows-Komponente deinstallieren** in der Erweiterung oder über **Windows-Einstellungen → Apps → Installierte Apps**. Für eine ältere Installation per PowerShell-Skript verwende das zugehörige `scripts/Uninstall.ps1`. Die Deinstallation löscht keine Exportarchive, Teildateien, gespeicherten Diagnosen oder die Installer-Datei. Diese Dateien und etwaige Browser-Verlaufseinträge kannst du separat löschen.
+Entferne die Erweiterung in Firefox unter `about:addons`. Deinstalliere die Windows-Komponente separat über **Windows-Einstellungen → Apps → Installierte Apps**. Für eine ältere Installation per PowerShell-Skript verwende das zugehörige `scripts/Uninstall.ps1`. Die Deinstallation löscht keine Exportarchive, Teildateien, gespeicherten Diagnosen oder die Installer-Datei. Diese Dateien und etwaige Browser-Verlaufseinträge kannst du separat löschen.
 
 Für Datenschutzfragen kannst du den Issue-Tracker des Projekts nutzen. Veröffentliche dort keine Cookies, signierten Links, Archive oder privaten Dateipfade. [Issue-Tracker des Projekts](https://github.com/Tobias004/ChatGPT-Export-Downloader/issues)

@@ -149,21 +149,6 @@
   "notice_saved": {
     "message": "Open the downloaded installer from Firefox. Windows may show a SmartScreen warning because the installer is unsigned. Then recheck the installation."
   },
-  "notice_launched": {
-    "message": "The Windows uninstaller is open."
-  },
-  "notice_busy": {
-    "message": "Stop all running downloads first."
-  },
-  "notice_legacy": {
-    "message": "Use the original uninstall script from the project."
-  },
-  "notice_uninstall_failed": {
-    "message": "Could not start the uninstaller. Use Installed apps in Windows or the original uninstall script if installed through PowerShell."
-  },
-  "notice_previous_install": {
-    "message": "To remove a previous installation, use Installed apps in Windows, or Uninstall.ps1 for a PowerShell installation."
-  },
   "host_update": {
     "message": "Update Windows component"
   },
@@ -181,9 +166,6 @@
   },
   "error_request": {
     "message": "The extension could not process the request."
-  },
-  "confirm_uninstall": {
-    "message": "Uninstall the Windows component? The Firefox add-on and your export files will be kept."
   },
   "diagnostic_filename": {
     "message": "ChatGPT-Export-Diagnostics.json"
@@ -219,8 +201,8 @@
   "host_check": {
     "message": "Recheck installation"
   },
-  "host_uninstall": {
-    "message": "Uninstall Windows component"
+  "host_removal_hint": {
+    "message": "The Windows component can be uninstalled via Windows Settings → Apps → Installed apps."
   },
   "status_ready": {
     "message": "Ready"

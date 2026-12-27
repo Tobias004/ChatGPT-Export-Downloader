@@ -45,8 +45,6 @@ async function test(locale) {
   const nativeJobs = [];
   const installerDownloads = [];
   let hostReply = { type: "hello", version: "1.1.0", directory: "C:\\Downloads" };
-  let uninstallReply;
-  let uninstallRequests = 0;
   let failDownload = false;
   const navigations = [];
   const closedTabs = [];
@@ -72,9 +70,6 @@ async function test(locale) {
             this.posts.push(message);
             if (message.type === "hello") {
               queueMicrotask(() => hostReply ? this.onMessage.emit(hostReply) : this.onDisconnect.emit());
-            } else if (message.type === "uninstall") {
-              uninstallRequests++;
-              queueMicrotask(() => this.onMessage.emit(uninstallReply));
             } else if (message.type === "start") {
               nativeJobs.push(this);
             }
@@ -266,24 +261,16 @@ async function test(locale) {
   assert.equal(messages.at(-1).state.host.status, "incompatible");
   hostReply = { type: "hello", version: "1.2.0", protocol: 1, canUninstall: true };
   await send({ type: "host-check" });
-  assert.equal(messages.at(-1).state.host.canUninstall, true);
-  assert.equal(await send({ ...manualStart, link: sourceUrl }), true);
-  await send({ type: "host-uninstall" }); // A download blocks the request before the host is called.
-  assert.equal(uninstallRequests, 0);
-  nativeJobs.at(-1).onMessage.emit({ type: "cancelled" });
-  uninstallReply = { type: "uninstall", result: "busy" };
-  await send({ type: "host-uninstall" });
-  assert.equal(messages.at(-1).state.uninstallStatus, "busy");
-  uninstallReply = { type: "uninstall", result: "launched" };
-  await send({ type: "host-uninstall" }); // Simulates cancelling the Windows uninstaller.
   assert.equal(messages.at(-1).state.host.status, "ready");
-  const removal = send({ type: "host-uninstall" });
-  hostReply = null;
-  await removal;
-  assert.equal(messages.at(-1).state.host.status, "unavailable");
-  hostReply = { type: "hello", version: "1.2.0", protocol: 1, canUninstall: true };
+  assert.equal(messages.at(-1).state.host.version, "1.2.0");
+  assert.equal(Object.hasOwn(messages.at(-1).state.host, "canUninstall"), false);
+  assert.equal(await send({ ...manualStart, link: sourceUrl }), true);
+  nativeJobs.at(-1).onMessage.emit({ type: "cancelled" });
+
+  hostReply = { type: "hello", version: "1.2.1", protocol: 1 };
   await send({ type: "host-check" });
   assert.equal(messages.at(-1).state.host.status, "ready");
+  assert.equal(messages.at(-1).state.host.version, "1.2.1");
 
   const exposed = JSON.stringify([messages, storageWrites, await send({ type: "diagnostic-log" })]);
   for (const secret of [sourceUrl, targetUrl, pastedUrl, exportPage, resolvedUrl, "private-test",

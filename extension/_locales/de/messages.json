@@ -149,21 +149,6 @@
   "notice_saved": {
     "message": "Öffne den heruntergeladenen Installer in Firefox einmal selbst. Windows kann eine SmartScreen-Warnung anzeigen, da der Installer unsigniert ist. Prüfe danach die Installation erneut."
   },
-  "notice_launched": {
-    "message": "Das Windows-Deinstallationsprogramm ist geöffnet."
-  },
-  "notice_busy": {
-    "message": "Beende zuerst alle laufenden Downloads."
-  },
-  "notice_legacy": {
-    "message": "Verwende das bisherige Deinstallationsskript aus dem Projekt."
-  },
-  "notice_uninstall_failed": {
-    "message": "Die Deinstallation konnte nicht gestartet werden. Verwende unter Windows „Installierte Apps“ oder bei einer Skript-Installation das bisherige Deinstallationsskript."
-  },
-  "notice_previous_install": {
-    "message": "Für die Deinstallation einer früheren Installation verwende „Installierte Apps“ in Windows oder bei einer Skript-Installation die Datei Uninstall.ps1."
-  },
   "host_update": {
     "message": "Windows-Komponente aktualisieren"
   },
@@ -181,9 +166,6 @@
   },
   "error_request": {
     "message": "Die Erweiterung konnte den Auftrag nicht verarbeiten."
-  },
-  "confirm_uninstall": {
-    "message": "Windows-Komponente deinstallieren? Das Firefox-Add-on und deine Exportdateien bleiben erhalten."
   },
   "diagnostic_filename": {
     "message": "ChatGPT-Export-Diagnose.json"
@@ -219,8 +201,8 @@
   "host_check": {
     "message": "Installation erneut prüfen"
   },
-  "host_uninstall": {
-    "message": "Windows-Komponente deinstallieren"
+  "host_removal_hint": {
+    "message": "Die Windows-Komponente kann über Windows-Einstellungen → Apps → Installierte Apps deinstalliert werden."
   },
   "status_ready": {
     "message": "Bereit"

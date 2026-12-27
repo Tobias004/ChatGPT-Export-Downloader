@@ -73,11 +73,11 @@ let downloadState = null;
 let displayedHostStatus = "";
 
 function renderHost(state, busy) {
-  const { host, installerStatus, uninstallStatus, uninstalling } = state;
+  const { host, installerStatus } = state;
   const ready = host.status === "ready";
   const offer = ["unavailable", "incompatible"].includes(host.status);
   if (host.status !== displayedHostStatus && host.status !== "checking") {
-    element("host-details").open = !ready || uninstalling || Boolean(uninstallStatus);
+    element("host-details").open = !ready;
     displayedHostStatus = host.status;
   }
   const descriptions = {
@@ -90,25 +90,16 @@ function renderHost(state, busy) {
   const notices = {
     downloading: t("notice_downloading"),
     failed: t("notice_failed"),
-    saved: t("notice_saved"),
-    launched: ready ? t("notice_launched") : "",
-    busy: t("notice_busy"),
-    legacy: t("notice_legacy"),
-    uninstallFailed: t("notice_uninstall_failed")
+    saved: t("notice_saved")
   };
-  const notice = uninstallStatus ? notices[uninstallStatus === "failed" ? "uninstallFailed" : uninstallStatus] :
-    notices[installerStatus] || (ready && !host.canUninstall ? notices.legacy :
-      host.status === "unavailable" ? t("notice_previous_install") : "");
+  const notice = notices[installerStatus];
   element("host-status").textContent = descriptions[host.status];
   element("host-notice").textContent = notice || "";
   element("host-notice").hidden = !notice;
   const install = element("host-install");
   install.hidden = !offer;
-  install.disabled = busy || uninstalling || installerStatus === "downloading";
+  install.disabled = busy || installerStatus === "downloading";
   install.textContent = host.status === "incompatible" ? t("host_update") : t("host_install");
-  const uninstall = element("host-uninstall");
-  uninstall.hidden = !(ready && host.canUninstall);
-  uninstall.disabled = busy || uninstalling;
   element("host-check").disabled = host.status === "checking";
   element("target").hidden = !ready && !busy;
   element("status").hidden = !ready && !busy;
@@ -168,7 +159,7 @@ function render(state) {
 function updateStartButton() {
   const hasInput = Boolean(linkInput.value.trim());
   const button = element("start");
-  button.disabled = !downloadState || downloadState.host.status !== "ready" || downloadState.uninstalling ||
+  button.disabled = !downloadState || downloadState.host.status !== "ready" ||
     linkInput.disabled || !(downloadState.canStart || hasInput);
   button.textContent = !hasInput && downloadState?.canStart &&
     (downloadState.phase === "paused" || downloadState.committed > 0) ? t("button_resume") : t("button_start");
@@ -204,11 +195,6 @@ element("pause").addEventListener("click", () => { void send({ type: "pause" });
 element("cancel").addEventListener("click", () => { void send({ type: "cancel" }); });
 element("host-check").addEventListener("click", () => { void send({ type: "host-check" }); });
 element("host-install").addEventListener("click", () => { void send({ type: "host-install" }); });
-element("host-uninstall").addEventListener("click", () => {
-  if (window.confirm(t("confirm_uninstall"))) {
-    void send({ type: "host-uninstall" });
-  }
-});
 element("log").addEventListener("click", async () => {
   const data = await send({ type: "diagnostic-log" });
   if (!data) return;

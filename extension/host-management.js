@@ -5,8 +5,6 @@ let host = { status: "checking" };
 let probe = null;
 let installerId = null;
 let installerStatus = "";
-let uninstallStatus = "";
-let uninstalling = false;
 
 function hostRequest(type) {
   return new Promise((resolve, reject) => {
@@ -42,7 +40,7 @@ function checkHost() {
       reply.version : "";
     // The host bundled with extension 1.2.0 supports the current download protocol.
     const compatible = reply.protocol === 1 || (reply.protocol === undefined && version === "1.1.0");
-    host = { status: compatible ? "ready" : "incompatible", version, canUninstall: reply.canUninstall === true };
+    host = { status: compatible ? "ready" : "incompatible", version };
     if (compatible && typeof reply.directory === "string" && !target.directory) {
       target = { ...target, directory: reply.directory };
       generation++;
@@ -69,9 +67,8 @@ browser.downloads.onChanged.addListener(change => {
 });
 
 async function downloadInstaller() {
-  if (active.has(state.phase) || uninstalling || installerStatus === "downloading" ||
+  if (active.has(state.phase) || installerStatus === "downloading" ||
       !["unavailable", "incompatible"].includes(host.status)) return;
-  uninstallStatus = "";
   installerStatus = "downloading";
   publish();
   try {
@@ -83,34 +80,6 @@ async function downloadInstaller() {
   } catch {
     installerId = null;
     installerStatus = "failed";
-    publish();
-  }
-}
-
-async function uninstallHost() {
-  if (active.has(state.phase) || uninstalling || host.status !== "ready" || !host.canUninstall) return;
-  uninstalling = true;
-  uninstallStatus = "";
-  publish();
-  try {
-    const reply = await hostRequest("uninstall");
-    if (reply.type !== "uninstall" || !["launched", "busy", "legacy", "failed"].includes(reply.result)) {
-      throw new Error();
-    }
-    uninstallStatus = reply.result;
-    if (reply.result === "launched") {
-      // The uninstaller has its own UI and outlives the initiating native connection.
-      for (let attempt = 0; attempt < 30; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        await checkHost();
-        if (host.status !== "maintenance") break;
-      }
-    }
-  } catch {
-    uninstallStatus = "failed";
-  } finally {
-    uninstalling = false;
-    if (uninstallStatus === "launched" && host.status === "ready") uninstallStatus = "";
     publish();
   }
 }

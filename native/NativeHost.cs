@@ -14,7 +14,7 @@ using System.Web.Script.Serialization;
 internal static class NativeHost
 {
     const int MaxIncoming = 256 * 1024;
-    internal const string Version = "1.2.0";
+    internal const string Version = "1.2.1";
     internal static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
     static readonly Stream Input = Console.OpenStandardInput();
     static readonly Stream Output = Console.OpenStandardOutput();
@@ -30,7 +30,6 @@ internal static class NativeHost
     static int Main(string[] args)
     {
         Mutex host = null;
-        Mutex download = null;
         try
         {
             if (Installation.IsWindows) host = new Mutex(false, Installation.HostMutex);
@@ -52,16 +51,10 @@ internal static class NativeHost
                 switch (message.type)
                 {
                     case "hello":
-                        Send(new { type = "hello", version = Version, protocol = 1, directory = DownloadsFolder(),
-                            canUninstall = Installation.GetUninstaller() != null });
-                        break;
-                    case "uninstall":
-                        Send(new { type = "uninstall", result = worker == null ? Installation.Uninstall() : "busy" });
-                        if (worker == null) return 0;
+                        Send(new { type = "hello", version = Version, protocol = 1, directory = DownloadsFolder() });
                         break;
                     case "start":
                         if (worker != null) throw new InvalidDataException();
-                        if (Installation.IsWindows) download = new Mutex(false, Installation.DownloadMutex);
                         worker = new Thread(() => RunDownload(message, options)) { IsBackground = true };
                         worker.Start();
                         break;
@@ -95,7 +88,6 @@ internal static class NativeHost
         {
             Cancellation.Cancel();
             if (worker != null) worker.Join();
-            if (download != null) download.Dispose();
             if (host != null) host.Dispose();
         }
     }

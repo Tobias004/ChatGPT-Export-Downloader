@@ -52,8 +52,7 @@ function selectLink(link, storeId, windowId) {
 
 function snapshot() {
   return { ...state, directory: target.directory, filename: target.filename,
-    canStart: Boolean(selected), generation, hasLog: log.length > 0, host, installerStatus,
-    uninstallStatus, uninstalling };
+    canStart: Boolean(selected), generation, hasLog: log.length > 0, host, installerStatus };
 }
 
 function publish() {
@@ -227,18 +226,16 @@ browser.runtime.onMessage.addListener((message, sender) => {
   switch (message.type) {
     case "view":
       return preferencesReady.then(() => {
-        if (!uninstalling) void checkHost();
+        void checkHost();
         return snapshot();
       });
     case "host-check":
       return preferencesReady.then(() => checkHost());
     case "host-install":
       return downloadInstaller();
-    case "host-uninstall":
-      return uninstallHost();
     case "start":
       return preferencesReady.then(async () => {
-        if (active.has(state.phase) || uninstalling || host.status !== "ready") return false;
+        if (active.has(state.phase) || host.status !== "ready") return false;
         if (message.link !== undefined) {
           selectLink(message.link, message.storeId, message.windowId);
           if (!selected) publish();

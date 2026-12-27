@@ -30,6 +30,10 @@ Sign in to ChatGPT in Firefox, copy the download link from your official ChatGPT
 
 To resume after a restart, use a valid link for the same export and the same destination filename.
 
+## Uninstallation
+
+Remove the Firefox extension in `about:addons`. Uninstall the Windows component through **Windows Settings → Apps → Installed apps**. For a legacy installation made with PowerShell, use the matching `scripts/Uninstall.ps1`.
+
 ## Build from source
 
 Run `.\scripts\Build.ps1` on Windows with .NET Framework 4.8, Windows PowerShell 5.1 and Inno Setup 7.

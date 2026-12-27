@@ -1,4 +1,4 @@
-﻿#define HostVersion "1.2.0"
+﻿#define HostVersion "1.2.1"
 #define HostName "local.chatgpt_export_downloader"
 #define AddonId "chatgpt-export-downloader@local-tools.example"
 
