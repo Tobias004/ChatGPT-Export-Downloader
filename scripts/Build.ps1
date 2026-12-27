@@ -32,10 +32,19 @@ if ($LASTEXITCODE -ne 0) { throw 'Der Native Host konnte nicht gebaut werden.' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $xpi = Join-Path $dist 'ChatGPT-Export-Downloader.xpi'
 if ([IO.File]::Exists($xpi)) { [IO.File]::Delete($xpi) }
-[IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $root 'extension'), $xpi)
-$archive = [IO.Compression.ZipFile]::Open($xpi, [IO.Compression.ZipArchiveMode]::Update)
+$extensionRoot = Join-Path $root 'extension'
+$archive = [IO.Compression.ZipFile]::Open($xpi, [IO.Compression.ZipArchiveMode]::Create)
 try {
-    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, (Join-Path $root 'LICENSE'), 'LICENSE') | Out-Null
+    foreach ($file in (Get-ChildItem -LiteralPath $extensionRoot -Recurse -File -Force)) {
+        $entryName = $file.FullName.Substring($extensionRoot.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+            $archive, $file.FullName, $entryName
+        ) | Out-Null
+    }
+
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+        $archive, (Join-Path $root 'LICENSE'), 'LICENSE'
+    ) | Out-Null
 } finally {
     $archive.Dispose()
 }
