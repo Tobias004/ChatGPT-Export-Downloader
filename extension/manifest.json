@@ -2,13 +2,16 @@
   "manifest_version": 2,
   "name": "ChatGPT Export Downloader",
   "version": "1.3.2",
+  "incognito": "not_allowed",
   "default_locale": "en",
   "description": "__MSG_extension_description__",
   "browser_specific_settings": {
     "gecko": {
       "id": "chatgpt-export-downloader@local-tools.example",
       "strict_min_version": "140.0",
-      "data_collection_permissions": { "required": ["authenticationInfo", "websiteContent"] }
+      "data_collection_permissions": {
+        "required": ["authenticationInfo", "websiteContent", "browsingActivity"]
+      }
     }
   },
   "permissions": [

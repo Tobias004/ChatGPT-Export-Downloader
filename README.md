@@ -10,7 +10,7 @@ Large ChatGPT data exports can fail when internet providers or unstable connecti
 
 ## Installation
 
-Requires Windows 11 and Firefox 140 or later.
+Requires Windows 11 and Firefox 140 or later. Use a regular Firefox window for exports.
 
 **The extension is currently unsigned. Mozilla signing is pending.**
 

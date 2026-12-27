@@ -23,7 +23,7 @@ BLOCK = 16_384
 SECRET = "NEVER_STORE_THIS_TEST_SIGNATURE"
 COOKIE = "fixture_session=NEVER_LOG_THIS_TEST_COOKIE"
 HOST_COMMAND = []
-USER_AGENT = "ChatGPTExportDownloaderFixture/1.0"
+USER_AGENT = "ChatGPTExportDownloader/1.0"
 
 
 def make_zip(zip64=False):

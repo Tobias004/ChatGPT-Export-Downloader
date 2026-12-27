@@ -8,7 +8,9 @@ const vm = require("node:vm");
 const extension = path.join(__dirname, "..", "extension");
 const pageUrl = "moz-extension://fixture/download.html";
 const extensionId = "chatgpt-export-downloader@local-tools.example";
-const { version } = require("../extension/manifest.json");
+const { version, incognito } = require("../extension/manifest.json");
+const downloadUserAgent = "ChatGPTExportDownloader/1.0";
+assert.equal(incognito, "not_allowed");
 const sourceUrl = "https://chatgpt.com/backend-api/content?id=fixture&sig=private-test";
 const pastedUrl = "https://chatgpt.com/backend-api/content?id=mail&sig=mail-token%2Bfixture";
 const exportPage = "https://chatgpt.com/data-export/download#id=fixture-page&v=0";
@@ -157,6 +159,12 @@ async function test(locale) {
   assert.equal(menuTitle, language === "de" ? "ChatGPT-Datenexport herunterladen" : "Download ChatGPT data export");
   await Promise.all(browser.menus.onClicked.emit(
     { menuItemId: "download-chatgpt-export", linkUrl: sourceUrl },
+    { incognito: true, windowId: 8, cookieStoreId: "firefox-private" }
+  ));
+  assert.equal(tabs.length, 0);
+  assert.equal((await send({ type: "view" })).canStart, false);
+  await Promise.all(browser.menus.onClicked.emit(
+    { menuItemId: "download-chatgpt-export", linkUrl: sourceUrl },
     { windowId: 7, cookieStoreId: "firefox-container-4" }
   ));
   assert.equal(tabs[0].windowId, 7);
@@ -165,6 +173,7 @@ async function test(locale) {
   await send({ type: "start", directory: "C:\\Downloads", filename: "export.zip" });
   const first = nativeJobs[0];
   assert.equal(first.posts[0].url, sourceUrl);
+  assert.equal(first.posts[0].userAgent, downloadUserAgent);
   first.onMessage.emit({ type: "cookies", url: sourceUrl, requestId: 1 });
   first.onMessage.emit({ type: "cookies", url: targetUrl, requestId: 2, redirect: true });
   first.onMessage.emit({ type: "cookies", url: "https://evil.test/", requestId: 3, redirect: true });
@@ -265,6 +274,7 @@ async function test(locale) {
   assert.equal(messages.at(-1).state.host.version, "1.2.0");
   assert.equal(Object.hasOwn(messages.at(-1).state.host, "canUninstall"), false);
   assert.equal(await send({ ...manualStart, link: sourceUrl }), true);
+  assert.equal(nativeJobs.at(-1).posts[0].userAgent, downloadUserAgent);
   nativeJobs.at(-1).onMessage.emit({ type: "cancelled" });
 
   hostReply = { type: "hello", version: "1.2.1", protocol: 1 };
@@ -274,7 +284,7 @@ async function test(locale) {
 
   const exposed = JSON.stringify([messages, storageWrites, await send({ type: "diagnostic-log" })]);
   for (const secret of [sourceUrl, targetUrl, pastedUrl, exportPage, resolvedUrl, "private-test",
-    "mail-token", pathCookie, sessionCookie, fileCookie]) {
+    "mail-token", pathCookie, sessionCookie, fileCookie, "Firefox fixture"]) {
     assert(!exposed.includes(secret));
   }
   console.log(locale + ": Firefox API fixtures passed: pasted links, context menu, cookie scoping, progress, pause/resume/cancel, redaction.");

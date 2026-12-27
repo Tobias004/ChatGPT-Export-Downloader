@@ -1,6 +1,8 @@
 "use strict";
 
 const hostName = "local.chatgpt_export_downloader";
+// Compatible hosts expect a userAgent in the start message.
+const downloadUserAgent = "ChatGPTExportDownloader/1.0";
 const pageUrl = browser.runtime.getURL("download.html");
 const menuId = "download-chatgpt-export";
 const active = new Set(["resolving", "starting", "running", "verifying", "pausing", "cancelling"]);
@@ -25,19 +27,14 @@ browser.menus.create({
 }, () => { void browser.runtime.lastError; });
 
 browser.menus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId !== menuId) return;
+  if (info.menuItemId !== menuId || tab?.incognito) return;
   await preferencesReady;
   if (!active.has(state.phase)) {
     selectLink(info.linkUrl, tab?.cookieStoreId, tab?.windowId);
     generation++;
     publish();
   }
-  if (tab && tab.incognito) {
-    const opened = await browser.tabs.create({ url: pageUrl, windowId: tab.windowId }).catch(() => null);
-    if (!opened && browser.browserAction.openPopup) browser.browserAction.openPopup().catch(() => {});
-  } else {
-    await browser.tabs.create({ url: pageUrl, ...(tab ? { windowId: tab.windowId } : {}) }).catch(() => {});
-  }
+  await browser.tabs.create({ url: pageUrl, ...(tab ? { windowId: tab.windowId } : {}) }).catch(() => {});
 });
 
 function selectLink(link, storeId, windowId) {
@@ -194,7 +191,7 @@ async function start(directory, filename) {
       record({ code: "error", reason: code });
       finish(connection, "error", code);
     });
-    connection.postMessage({ type: "start", url: job.url, directory, filename, userAgent: navigator.userAgent });
+    connection.postMessage({ type: "start", url: job.url, directory, filename, userAgent: downloadUserAgent });
   } catch {
     record({ code: "error", reason: "native-missing" });
     finish(port, "error", "native-missing");
