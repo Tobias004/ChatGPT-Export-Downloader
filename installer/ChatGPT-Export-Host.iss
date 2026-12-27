@@ -4,7 +4,9 @@
 
 [Setup]
 AppId=ChatGPTExportDownloader.NativeHost
-AppName=ChatGPT Export Downloader - Windows-Komponente
+AppName={cm:HostAppName}
+VersionInfoDescription=ChatGPT Export Downloader - Windows component Setup
+VersionInfoProductName=ChatGPT Export Downloader - Windows component
 AppVersion={#HostVersion}
 AppPublisher=Tobias004
 DefaultDirName={localappdata}\ChatGPTExportDownloader
@@ -20,9 +22,22 @@ CloseApplications=no
 RestartApplications=no
 SetupMutex=Local\ChatGPTExportDownloader.Maintenance
 WizardStyle=modern
+LanguageDetectionMethod=uilanguage
+ShowLanguageDialog=yes
 
 [Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+
+[CustomMessages]
+english.HostAppName=ChatGPT Export Downloader - Windows component
+german.HostAppName=ChatGPT Export Downloader - Windows-Komponente
+english.HostBusy=The Windows component is still in use. Stop any running downloads and try again.
+german.HostBusy=Die Windows-Komponente wird noch verwendet. Beende laufende Downloads und versuche es erneut.
+english.MaintenanceBusy=Another installation or uninstallation is already in progress.
+german.MaintenanceBusy=Ein anderer Installationsvorgang läuft bereits.
+english.ManifestWriteFailed=The Firefox manifest could not be written.
+german.ManifestWriteFailed=Das Firefox-Manifest konnte nicht geschrieben werden.
 
 [Files]
 Source: "..\dist\ChatGPTExportHost.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -37,7 +52,6 @@ Type: files; Name: "{app}\{#HostName}.json"
 const
   HostMutex = 'Local\ChatGPTExportDownloader.Host';
   MaintenanceMutex = 'Local\ChatGPTExportDownloader.Maintenance';
-  BusyText = 'Die Windows-Komponente wird noch verwendet. Beende laufende Downloads und versuche es erneut.';
 
 function OpenFileForWrite(FileName: String; Access, Share, Security, Disposition,
     Flags, Template: LongWord): THandle;
@@ -71,7 +85,7 @@ end;
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
-  if HostIsBusy() then Result := BusyText;
+  if HostIsBusy() then Result := CustomMessage('HostBusy');
 end;
 
 function InitializeUninstall(): Boolean;
@@ -81,7 +95,7 @@ begin
   Result := False;
   if CheckForMutexes(MaintenanceMutex) then
   begin
-    SuppressibleMsgBox('Ein anderer Installationsvorgang läuft bereits.', mbInformation, MB_OK, IDOK);
+    SuppressibleMsgBox(CustomMessage('MaintenanceBusy'), mbInformation, MB_OK, IDOK);
     exit;
   end;
   UninstallMutex := CreateMaintenanceMutex(0, False, MaintenanceMutex);
@@ -95,7 +109,7 @@ begin
     end;
     Sleep(200);
   end;
-  SuppressibleMsgBox(BusyText, mbInformation, MB_OK, IDOK);
+  SuppressibleMsgBox(CustomMessage('HostBusy'), mbInformation, MB_OK, IDOK);
 end;
 
 procedure DeinitializeUninstall();
@@ -117,5 +131,5 @@ begin
   SetArrayLength(Lines, 1);
   Lines[0] := Manifest;
   if not SaveStringsToUTF8FileWithoutBOM(Path + '\{#HostName}.json', Lines, False) then
-    RaiseException('Das Firefox-Manifest konnte nicht geschrieben werden.');
+    RaiseException(CustomMessage('ManifestWriteFailed'));
 end;
